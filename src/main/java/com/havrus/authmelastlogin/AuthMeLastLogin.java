@@ -201,7 +201,7 @@ public final class AuthMeLastLogin extends JavaPlugin implements Listener {
                 () -> fetchAndSend(player), delayTicks);
     }
 
-    // /authmelastlogin (alias /amlo) <show | motd enable | motd disable | reload>
+    // /authmelastlogin (alias /amll) <show | motd enable | motd disable | reload>
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!command.getName().equalsIgnoreCase("authmelastlogin")) {

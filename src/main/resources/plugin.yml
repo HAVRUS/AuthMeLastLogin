@@ -1,7 +1,7 @@
 name: AuthMeLastLogin
 version: '1.0.0'
 main: com.havrus.authmelastlogin.AuthMeLastLogin
-api-version: '1.21'
+api-version: '26.4'
 author: you
 description: Sends every registered player's AuthMe last-login time.
 depend: [AuthMe]

@@ -5,7 +5,7 @@ database:
   database: authme
   username: authme
   password: "changeme"
-  # Table/column names as AuthMe 6.0.0 creates them by default.
+  # Table/column names as AuthMe 6.x creates them by default.
   # Adjust if you customized AuthMe's DataSource settings.
   table: authme
   username-column: username
@@ -40,9 +40,9 @@ message:
   delay-seconds: 2
 
 # Whether the list is automatically sent after login. Toggled at runtime
-# via /authmelastonline motd <enable|disable> (or /amlo motd ...) - the
+# via /authmelastlogin motd <enable|disable> (or /amll motd ...) - the
 # command updates this value and it's saved back to this file, so it
-# survives restarts. /authmelastonline show always works regardless of
+# survives restarts. /authmelastlogin show always works regardless of
 # this setting.
 motd:
   enabled: true

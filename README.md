@@ -4,9 +4,9 @@ A Paper plugin that reads directly from AuthMe's MySQL database (no
 AuthMe API calls for the data itself — just a JDBC read) and privately
 sends a player a list of every registered player's last-login time —
 either automatically, 2 seconds after they log in via AuthMe, or on
-demand via `/authmelastonline show` (alias `/amlo show`). Admins can turn
+demand via `/authmelastlogin show` (alias `/amll show`). Admins can turn
 the automatic message on or off server-wide with
-`/authmelastonline motd <enable|disable>`. All in-game text is
+`/authmelastlogin motd <enable|disable>`. All in-game text is
 translatable — see [Translations](#translations) below.
 
 ## How it works
@@ -31,16 +31,16 @@ translatable — see [Translations](#translations) below.
    If the player disconnects during the delay/query, the message is
    silently dropped instead of erroring.
 
-`/authmelastonline show` runs the same query and sends the same style of
+`/authmelastlogin show` runs the same query and sends the same style of
 message immediately (no `delay-seconds` wait) to whoever ran the command.
 
 ## Commands & permissions
 
 | Command | Permission node | Default | What it does |
 |---|---|---|---|
-| `/authmelastonline show` (or `/amlo show`) | `authmelastlogin.command.show` | everyone | Sends the last-login list to whoever ran it, immediately (no delay) |
-| `/authmelastonline motd enable` \| `disable` (or `/amlo motd ...`) | `authmelastlogin.command.motd` | OP only | Turns the automatic post-login message on/off server-wide, persisted to `config.yml`'s `motd.enabled` |
-| `/authmelastonline reload` (or `/amlo reload`) | `authmelastlogin.command.reload` | OP only | Reloads `config.yml` and the active language file without restarting the server |
+| `/authmelastlogin show` (or `/amll show`) | `authmelastlogin.command.show` | everyone | Sends the last-login list to whoever ran it, immediately (no delay) |
+| `/authmelastlogin motd enable` \| `disable` (or `/amll motd ...`) | `authmelastlogin.command.motd` | OP only | Turns the automatic post-login message on/off server-wide, persisted to `config.yml`'s `motd.enabled` |
+| `/authmelastlogin reload` (or `/amll reload`) | `authmelastlogin.command.reload` | OP only | Reloads `config.yml` and the active language file without restarting the server |
 
 **LuckPerms integration:** permission checks go through LuckPerms's own
 API when LuckPerms is installed (checking the player's cached permission
@@ -57,11 +57,10 @@ non-player senders, matching normal Bukkit behavior for console).
 
 ## Before building
 
-1. **Match your server version.** Same note as before: edit
-   `<paper.api.version>` in `pom.xml` and `api-version` in `plugin.yml` to
-   your actual Paper/Minecraft version — "26.1.2-74" isn't a recognized
-   Paper version string.
-2. **Verify AuthMe's schema.** This assumes AuthMe 6.0.0's default table
+1. **Server version.** Built against Paper API `26.4.build.70-alpha`
+   (`<paper.api.version>` in `pom.xml`) with `api-version: '26.4'` in
+   `plugin.yml`. If you move to a different Paper build, update both.
+2. **Verify AuthMe's schema.** This assumes AuthMe 6.x's default table
    `authme` with a `username` column and a `lastlogin` column stored as
    epoch-milliseconds (AuthMe's default). If you customized AuthMe's
    `DataSource` settings (different table/column names), check
@@ -70,7 +69,7 @@ non-player senders, matching normal Bukkit behavior for console).
 
 ## Build
 
-Requires Java 21 and Maven.
+Requires JDK 25 and Maven 3.9+. Targets Paper 26.4 (build 70) and AuthMe 6.0.1.
 
 ```bash
 mvn clean package
@@ -111,7 +110,7 @@ install a separate driver on the server.
 | `message.date-pattern` | `DateTimeFormatter` pattern for `%time%` |
 | `message.limit` | `0` = show everyone; set a positive number to only show the N most recently active players |
 | `message.delay-seconds` | Seconds to wait after login before sending the automatic message |
-| `motd.enabled` | Whether the automatic post-login message is sent; toggled at runtime by `/authmelastonline motd <enable|disable>` and saved back here |
+| `motd.enabled` | Whether the automatic post-login message is sent; toggled at runtime by `/authmelastlogin motd <enable|disable>` and saved back here |
 
 ## Translations
 
@@ -131,7 +130,7 @@ To add another language:
 2. Translate the values (keep the `%player%`, `%time%`, `%label%`
    placeholders somewhere in each string — you can reorder them, but
    don't delete them).
-3. Set `language: de` in `config.yml` and run `/authmelastonline reload`
+3. Set `language: de` in `config.yml` and run `/authmelastlogin reload`
    (or restart the server) to pick it up.
 
 If a language file is missing a key (e.g. you're using an older custom
@@ -141,7 +140,7 @@ its English default automatically rather than showing blank or erroring.
 ## Notes / things to double check
 
 - **Private, not broadcast:** the list goes only to whoever triggered it
-  (the logging-in player, or whoever ran `/authmelastonline show`) —
+  (the logging-in player, or whoever ran `/authmelastlogin show`) —
   nobody else sees it.
 - **Read-only intent:** this plugin only runs `SELECT` queries — it never
   writes to AuthMe's tables.
